@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIP THEORY</title>
+  <meta name="description" content="Every sip, a different world. Swipe through six flavour universes and build your drink.">
+  <meta name="theme-color" content="#294D32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Intro (skippable logo reveal) ===== -->
+  <div class="intro" id="intro" role="dialog" aria-label="SIP THEORY intro">
+    <div class="intro-inner">
+      <svg class="intro-mark" viewBox="-40 -40 80 80" aria-hidden="true">
+        <circle r="36" fill="#1D6B45"/><circle r="30" fill="none" stroke="#EAF4EC" stroke-width="1.6"/>
+        <path d="M-9 8 C-16 -6 -2 -16 9 -12 C2 -8 -2 -2 -1 8 Z" fill="#EAF4EC"/>
+        <path d="M-1 8 C2 -2 8 -6 14 -6 C12 4 6 9 -1 8 Z" fill="#EAF4EC" opacity=".75"/>
+      </svg>
+      <div class="intro-word" aria-label="SIP THEORY"></div>
+      <p class="intro-tag">Every sip, a different world.</p>
+    </div>
+    <button class="intro-skip" id="introSkip">Skip intro</button>
+  </div>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav" id="nav">
+    <a href="#flavours" class="nav-logo" aria-label="SIP THEORY home">
+      <svg viewBox="-40 -40 80 80" aria-hidden="true"><circle r="36" fill="#1D6B45"/><circle r="30" fill="none" stroke="#EAF4EC" stroke-width="2"/><path d="M-9 8 C-16 -6 -2 -16 9 -12 C2 -8 -2 -2 -1 8 Z" fill="#EAF4EC"/><path d="M-1 8 C2 -2 8 -6 14 -6 C12 4 6 9 -1 8 Z" fill="#EAF4EC" opacity=".75"/></svg>
+      SIP THEORY
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#flavours">Flavours</a><a href="#menu">Menu</a><a href="#ingredients">Ingredients</a><a href="#story">Story</a>
+    </nav>
+    <button class="nav-bag" id="bagBtn" aria-label="Open bag">Bag <span id="bagCount">0</span></button>
+    <button class="nav-burger" id="burger" aria-expanded="false" aria-label="Menu">☰</button>
+    <nav class="nav-mobile" id="navMobile" aria-label="Mobile" hidden>
+      <a href="#flavours">Flavours</a><a href="#menu">Menu</a><a href="#ingredients">Ingredients</a><a href="#story">Story</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero: six flavour worlds (filled by js/app.js) ===== -->
+    <section class="hero" id="flavours" aria-roledescription="carousel" aria-label="Flavour universes">
+      <div class="hero-bg"></div>
+      <div class="hero-reveal" id="reveal"></div>
+      <div class="hero-grain"></div>
+      <div class="hero-amb" aria-hidden="true">
+        <div class="hero-rays"></div>
+        <div class="hero-glow"></div>
+        <div id="motes"></div>
+      </div>
+      <div class="hero-stage" id="stage">
+        <div class="hero-camera" id="camera">
+          <div class="crown-wrap" aria-hidden="true">
+            <svg class="crown" id="crown" viewBox="-160 -170 320 200">
+              <path data-c1 d="M-150 30 C-140 -20 -115 -70 -92 -18 C-84 -96 -58 -140 -40 -42 C-28 -128 28 -128 40 -42 C58 -140 84 -96 92 -18 C115 -70 140 -20 150 30 Z"/>
+              <path data-c2 opacity=".85" d="M-100 30 C-92 -10 -70 -40 -56 -8 C-46 -70 -24 -90 -14 -26 C-4 -84 22 -84 26 -24 C40 -88 64 -60 70 -8 C84 -34 96 -6 100 30 Z"/>
+              <circle data-c1 cx="-92" cy="-62" r="9"/><circle data-c1 cx="-40" cy="-160" r="11"/><circle data-c2 cx="40" cy="-150" r="10"/><circle data-c1 cx="92" cy="-58" r="8"/><circle data-c2 cx="0" cy="-140" r="7"/>
+            </svg>
+          </div>
+          <div id="scenes"></div>
+        </div>
+        <div class="splash" id="splash" aria-hidden="true"></div>
+      </div>
+      <div class="hero-scrim"></div>
+
+      <div class="hero-ui" id="heroUI">
+        <p class="sr-only" aria-live="polite" id="live"></p>
+        <div class="hero-info" id="info">
+          <div class="segs mobile-only" aria-hidden="true"></div>
+          <p class="hero-kicker" id="kicker"></p>
+          <h1 class="hero-name" id="heroName"></h1>
+          <p class="hero-blurb" id="blurb"></p>
+          <div class="hero-sizes" role="radiogroup" aria-label="Size" id="sizes"></div>
+          <div class="hero-btns">
+            <button class="btn-ink" id="customizeBtn">Customize &amp; order</button>
+            <button class="btn-line" id="quickBtn">Quick add</button>
+          </div>
+          <div class="hero-mobilebar mobile-only">
+            <button class="round" data-prev aria-label="Previous flavour">←</button>
+            <button class="pill" data-play aria-label="Pause autoplay"><span data-playicon>❚❚</span> <span data-count>01 / 06</span></button>
+            <button class="round" data-next aria-label="Next flavour">→</button>
+          </div>
+        </div>
+        <div class="hero-right desktop-only">
+          <div class="hero-counter"><span id="counter">01</span><small>/ 06</small></div>
+          <div class="hero-timeline">
+            <button class="play" data-play aria-label="Pause autoplay"><span data-playicon>❚❚</span></button>
+            <div class="segs" aria-hidden="true"></div>
+          </div>
+          <div class="hero-arrows">
+            <button class="arrow" data-prev aria-label="Previous flavour">←</button>
+            <button class="arrow arrow-fill" data-next aria-label="Next flavour">→</button>
+          </div>
+        </div>
+        <div class="hero-thumbs" id="thumbs"></div>
+        <p class="hero-hint">Drag, swipe or use ← → to change worlds</p>
+      </div>
+    </section>
+
+    <!-- ===== Into every sip: pinned sideways scroll of flavour cards ===== -->
+    <section class="worlds" id="worlds">
+      <div class="worlds-inner">
+        <h2 class="worlds-head"><span>Into</span> <span>every</span> <span>sip.</span></h2>
+        <p class="worlds-sub">Keep scrolling: six worlds slide past. Tap one to step inside.</p>
+        <div class="worlds-scroller"><div class="worlds-track" id="track"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Menu ===== -->
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <div class="menu-top">
+          <div>
+            <h2 class="h-display">The menu</h2>
+            <p class="lead">Pick a drink to jump back to its flavour world, then make it yours. Prices are demo prices.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Categories" id="tabs"></div>
+        </div>
+        <ul class="menu-list" id="menuList"></ul>
+      </div>
+    </section>
+
+    <!-- ===== Ingredient editorial ===== -->
+    <section class="editorial" id="ingredients">
+      <div class="wrap">
+        <h2 class="h-display">What goes in the cup</h2>
+        <p class="lead light">Six flavour worlds, each built from a short list of ingredients you can see floating around it.</p>
+      </div>
+      <div id="editorialRows"></div>
+    </section>
+
+    <!-- ===== Brand story ===== -->
+    <section class="story" id="story">
+      <div class="wrap story-grid">
+        <h2 class="h-display">One counter. Six little worlds.</h2>
+        <div class="story-text">
+          <p>SIP THEORY started with a simple idea: a drink should change the room you are standing in. Every recipe on the menu begins as a colour, a texture and a mood, and only then becomes a cup.</p>
+          <p>We keep the list of ingredients short, we make our syrups and creams in small batches, and we build every drink to order the way you like it: your milk, your ice, your sweetness.</p>
+          <p class="small">SIP THEORY is a fictional brand created for this demo site.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Newsletter ===== -->
+    <section class="newsletter">
+      <div class="wrap news-grid">
+        <div>
+          <h2 class="h-display sm">New worlds, first.</h2>
+          <p class="lead">Seasonal flavours and menu drops, about once a month.</p>
+        </div>
+        <form id="newsForm" novalidate>
+          <label for="newsEmail" class="sr-only">Email address</label>
+          <input id="newsEmail" type="email" placeholder="you@example.com" aria-describedby="newsMsg">
+          <button class="btn-dark">Subscribe</button>
+          <p id="newsMsg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="wrap">
+      <p class="footer-big">SIP THEORY</p>
+      <div class="footer-cols">
+        <div><p class="footer-h">Explore</p><a href="#flavours">Flavours</a><a href="#menu">Menu</a><a href="#ingredients">Ingredients</a><a href="#story">Story</a></div>
+        <div><p class="footer-h">Visit</p><p>Demo location · Open daily 8:00–22:00</p></div>
+        <div><p class="footer-h">About this site</p><p>A design demo. Prices, ordering and checkout are simulated; no payments or orders are processed.</p></div>
+      </div>
+      <p class="footer-copy">© <span id="year"></span> SIP THEORY (fictional). Every sip, a different world.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Customizer + bag (filled by js/app.js) ===== -->
+  <div class="overlay" id="customizer" role="dialog" aria-modal="true" aria-label="Customize drink" hidden></div>
+  <div class="overlay" id="bag" role="dialog" aria-modal="true" aria-label="Shopping bag" hidden></div>
+
+  <!-- GSAP animation library (bundled in js/vendor, no build step), then the site's own scripts -->
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/Draggable.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
